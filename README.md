@@ -9,7 +9,7 @@ A small team task and issue management application used to demonstrate modern so
 Week 1 – project setup and initial backlog.
 
 ## Project board
-[GitHub Project link]
+- [TaskFlow GitHub Project](https://github.com)
 
 ## Documentation
 - [Team working agreement](docs/team-working-agreement.md)
