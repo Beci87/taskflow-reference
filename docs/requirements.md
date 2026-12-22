@@ -50,3 +50,20 @@
 - **BR-01 – Státuszátmeneti szabályok:** Egy feladat csak érvényes állapotok (`Backlog`, `In Progress`, `Review`, `Done`) között mozoghat. A `Done` állapotba helyezéshez kötelező, hogy a feladatnak legyen legalább címe és kijelölt felelőse.
 - **BR-02 – Jogosultsági korlátok:** Projekt tagokat hozzáadni, eltávolítani, illetve a projektet törölni kizárólag **Projekt owner / admin** szerepkörrel lehet. Normál **Projekt tag** csak a projekt feladatainak tartalmát és státuszát módosíthatja.
 - **BR-03 – Kötelező mezők:** Új feladat létrehozásakor a cím (`title`) nem lehet üres, és hossza **3 és 120 karakter** között kell legyen.
+
+## 6. INVEST Review és Story Splitting
+
+### 6.1 Három kiválasztott user story INVEST-értékelése
+
+| Story | I (Independent) | N (Negotiable) | V (Valuable) | E (Estimable) | S (Small) | T (Testable) | Megjegyzés / Teendő |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **#4 Új feladat létrehozása** | Igen | Igen | Igen | Igen | Igen | Igen | Jól körülhatárolt, egy lépésben megvalósítható és tesztelhető. |
+| **#5 Feladat státuszának módosítása** | Részben (függ a #4-től) | Igen | Igen | Igen | Igen | Igen | Elfogadható függőség; az állapotátmenetek egyértelműen tesztelhetők. |
+| **#10 Feladat szerkesztése és törlése** | Igen | Igen | Igen | Részben | **Nem (túl nagy)** | Igen | Két külön műveletet és eltérő jogosultsági/megerősítési logikát tartalmaz -> **bontásra szorul**. |
+
+### 6.2 Dokumentált Story Split (`Feladat szerkesztése és törlése`)
+- **Eredeti túl nagy story:** *Mint projekt tag vagy admin, szeretném módosítani egy meglévő feladat adatait vagy törölni a felesleges tételeket, hogy a backlog mindig pontos és naprakész maradjon.*
+- **Bontási pont és indoklás:** A bontást **műveleti / üzleti szabály (CRUD) alapon** végeztük el, nem technikai rétegek mentén. A szerkesztés gyakori, alacsony kockázatú művelet, míg a törlés visszafordíthatatlan adatvesztéssel járhat és megerősítést / szigorúbb jogosultsági ellenőrzést igényel.
+- **Létrehozott kisebb story-k:**
+  1. **Feladat adatainak szerkesztése:** *Mint projekt tag, szeretném módosítani egy meglévő feladat címét, leírását, prioritását vagy határidejét, hogy a feladat adatai naprakészek maradjanak.*
+  2. **Feladat törlése:** *Mint projekt owner vagy a feladat létrehozója, szeretném megerősítés után törölni a tévesen rögzített vagy felesleges feladatot, hogy a backlog tiszta maradjon.*
