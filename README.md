@@ -16,3 +16,10 @@ Week 1 – project setup and initial backlog.
 
 ## Development
 The implementation stack will be finalized later. Never commit secrets to the repository.
+
+## Out of scope (Féléves korlátok)
+A projekt keretében ebben a félévben nem vállaljuk:
+- Natív mobilalkalmazás fejlesztését (csak webes felület készül)
+- Külső naptár- és e-mail-integrációk kiépítését
+- Valós idejű (WebSocket alapú) élő chat funkciót
+- Komplex vállalati jogosultságkezelést (SSO / LDAP)
