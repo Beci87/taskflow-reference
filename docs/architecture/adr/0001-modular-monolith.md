@@ -1,6 +1,6 @@
 # ADR-001: Moduláris monolit architektúra alkalmazása a TaskFlow backendhez
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
 
 ## Context
