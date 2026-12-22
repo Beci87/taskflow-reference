@@ -13,6 +13,8 @@ Week 1 – project setup and initial backlog.
 
 ## Documentation
 - [Team working agreement](docs/team-working-agreement.md)
+- [Requirements specification](docs/requirements.md)
+- [System architecture - [Team working agreement](docs/team-working-agreement.md) ADRs](docs/architecture/README.md)
 
 ## Development
 The implementation stack will be finalized later. Never commit secrets to the repository.
