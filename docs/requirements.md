@@ -67,3 +67,9 @@
 - **Létrehozott kisebb story-k:**
   1. **Feladat adatainak szerkesztése:** *Mint projekt tag, szeretném módosítani egy meglévő feladat címét, leírását, prioritását vagy határidejét, hogy a feladat adatai naprakészek maradjanak.*
   2. **Feladat törlése:** *Mint projekt owner vagy a feladat létrehozója, szeretném megerősítés után törölni a tévesen rögzített vagy felesleges feladatot, hogy a backlog tiszta maradjon.*
+
+## 7. Backlog priorizálás és Top 3 sorrend indoklása
+
+1. **#3 Feladatok listázása (`High`):** Alapvető függőség és elsődleges üzleti érték, mert enélkül a felhasználó egyetlen későbbi funkció (létrehozás, módosítás) eredményét sem tudja vizuálisan ellenőrizni a felületen.
+2. **#4 Új feladat létrehozása (`High`):** Közvetlenül a listázásra épülő kritikus alapfunkció, amely nélkül a rendszer nem tölthető fel valódi adatokkal és a további életciklus-műveletek sem tesztelhetők.
+3. **#5 Feladat státuszának módosítása (`High`):** A feladatkezelő rendszer legfőbb munkafolyamat-értékét adja, amely kis fejlesztési kockázattal épül rá a már meglévő listázási és létrehozási funkciókra.
