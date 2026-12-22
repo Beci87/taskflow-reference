@@ -27,3 +27,12 @@ Ez a dokumentum a backend (`Application / API` container) belső moduláris fel�
 
 - **Döntés:** Ebben a fázisban **nem készítünk külön C4 Component diagramot**, a fenti strukturált szöveges modulnézet és a `C4 Container` diagram együttesen elegendő.
 - **Indoklás:** A rendszer egy kis csapat által fejlesztett moduláris monolit, amelyben 5 jól körülhatárolt domain modul található egyszerű, egyirányú kapcsolatokkal. Egy külön doboz-nyíl diagram nem adna hozzá új információt a felelősségi határokhoz, viszont felesleges karbantartási terhet jelentene.
+
+## 4. Dependency Rule-ok automatikus ellenőrzésének terve
+
+- **Cél:** A modulhatárok (`Identity & Access`, `Projects`, `Tasks`, `Comments`, `Notifications`) és a függőségi szabályok automatikus védelme a CI folyamatban.
+- **Tervezett eszközök (technológiai stacktől függően):**
+  - **TypeScript / Node.js esetén:** `dependency-cruiser` vagy `eslint-plugin-boundaries` (tiltja a körkörös függőségeket és a `Tasks -> Comments` irányú importokat).
+  - **Java / Spring esetén:** `ArchUnit` tesztek (automatikusan ellenőrzik a csomagok közötti hívási irányokat).
+  - **Python esetén:** `import-linter` szerződések (contracts) futtatása a CI pipeline-ban.
+- **Végrehajtás:** A szabályellenőrzés minden Pull Request nyitásakor automatikusan lefut a GitHub Actions-ben, és szabálysértés esetén blokkolja a merge-et.

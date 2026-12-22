@@ -19,3 +19,8 @@ Ez a könyvtár a TaskFlow rendszer magas szintű architekturális döntéseit, 
 
 - **Review megállapítás (homályos / vitatható pont):** A `context.mmd` (System Context) diagramban az *E-mail Értesítő Szolgáltatás* külső rendszerként jelent meg, miközben a `docs/requirements.md` 2. fejezetében a külső e-mail-integráció az *Out of scope* listán szerepelt, ami ellentmondást okozott a rendszerhatár értelmezésében.
 - **Elvégzett javítás:** A `context.mmd` diagramot és az exportált `context.svg` ábrát frissítettük úgy, hogy egyértelműen jelezze: az e-mail értesítés a jelenlegi fázisban opcionális / jövőbeli bővítési pont, az alapértelmezett hitelesítés pedig beépítetten működik.
+
+## 4. Haladó kiegészítések (8.2)
+- **Deployment Diagram:** [`deployment.svg`](deployment.svg) ([forrás: `deployment.mmd`](deployment.mmd)) – Fejlesztői, teszt (CI) és éles környezetek felépítése.
+- **Quality Attribute Scenario:** Lásd a [`drivers.md`](drivers.md) dokumentum végén (`NFR-01`).
+- **Automatizált dependency-ellenőrzés terve:** Lásd a [`modules.md`](modules.md) 4. fejezetében.

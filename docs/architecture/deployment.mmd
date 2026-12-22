@@ -1,0 +1,21 @@
+C4Deployment
+  title TaskFlow – Deployment Diagram (Dev / Test / Prod környezetek)
+
+  Deployment_Node(dev, "Fejlesztői környezet (Local Dev)", "Docker Compose / Localhost") {
+    Container(dev_app, "Web UI + Application/API", "Lokális futtatókörnyezet", "Helyi fejlesztés és gyors újratöltés.")
+    ContainerDb(dev_db, "Dev SQL Database", "Lokális konténer", "Fejlesztői tesztadatok.")
+  }
+
+  Deployment_Node(ci, "CI / Test környezet (GitHub Actions)", "Ephemeral Runner") {
+    Container(ci_test, "Automated Test & Lint Suite", "CI Pipeline", "Egység-, integrációs és architektúra-tesztek futtatása minden PR-nél.")
+  }
+
+  Deployment_Node(prod, "Production környezet (Cloud / PaaS)", "Konténerizált felhőszolgáltatás") {
+    Container(prod_ui, "Web UI (Static CDN / Container)", "HTTPS", "Kliensoldali alkalmazás kiszolgálása.")
+    Container(prod_api, "Application / API", "Konténer példány", "Éles üzleti logika és REST végpontok.")
+    ContainerDb(prod_db, "Managed Relational DB", "PostgreSQL / MySQL", "Éles perzisztens adattárolás napi mentéssel.")
+  }
+
+  Rel(dev_app, dev_db, "Olvas / ír", "SQL")
+  Rel(prod_ui, prod_api, "API hívások", "HTTPS / JSON")
+  Rel(prod_api, prod_db, "Perzisztens műveletek", "TLS / SQL")
