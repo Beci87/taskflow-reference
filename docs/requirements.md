@@ -24,3 +24,29 @@
 - **Valós idejű (WebSocket alapú) élő chat és értesítések:** A feladatok alatti kommentelés lefedi az aszinkron kommunikációt, a valós idejű infrastruktúra kiépítése túl nagy technikai komplexitást hozna.
 - **Külső naptár- és e-mail-integrációk:** A harmadik féltől származó API-k bekötése és tesztelése elvonná a fókuszt az alapvető feladatkezelési funkcióktól.
 - **Vállalati szintű jogosultságkezelés (SSO / LDAP):** A projekt alapértékéhez elegendő az egyszerű projekt- és szerepkör-alapú hozzáférés-kezelés.
+
+## 3. Funkcionális követelmények (Functional Requirements)
+
+- **FR-01 – Projektek és feladatok megtekintése:** A bejelentkezett felhasználó képes a saját projektjeinek és az azokhoz tartozó feladatoknak (Taskoknak) a listázására és részletes megtekintésére.
+- **FR-02 – Feladat létrehozása:** A felhasználó képes új feladatot létrehozni kötelező cím, opcionális leírás, prioritás (`High`, `Medium`, `Low`) és határidő megadásával.
+- **FR-03 – Feladat módosítása és törlése:** A felhasználó képes meglévő feladatok adatait szerkeszteni, illetve a jogosultsági szabályoknak megfelelően törölni.
+- **FR-04 – Státuszkezelés:** A felhasználó képes a feladat állapotát módosítani a definiált munkafolyamat lépései között (`Backlog`, `In Progress`, `Review`, `Done`).
+- **FR-05 – Felelős hozzárendelése:** A felhasználó képes egy feladathoz felelős projekt tagot rendelni vagy a felelőst módosítani.
+- **FR-06 – Megjegyzések (kommentek) kezelése:** A projekt tagjai szöveges megjegyzéseket fűzhetnek a feladatokhoz a munkavégzés kontextusában.
+- **FR-07 – Szűrés és keresés:** A rendszer lehetővé teszi a feladatok szűrését státusz, felelős, prioritás vagy címke alapján.
+- **FR-08 – Projekt tagok és szerepkörök kezelése:** A projekt adminisztrátora új tagokat adhat a projekthez, eltávolíthatja őket, és beállíthatja a szerepkörüket.
+
+## 4. Nem-funkcionális követelmények (Non-Functional Requirements)
+
+- **NFR-01 – Válaszidő (Teljesítmény):** Az alapvető lekérdezések (pl. feladatlista betöltése 200 tételig) 95%-ban **500 ms** alatti válaszidővel teljesülnek normál terhelés mellett *(TODO: végleges küszöbérték pontosítása az architektúra kiválasztása után)*.
+- **NFR-02 – Hitelesítés és jogosultságkezelés (Biztonság):** Minden védett végpont csak érvényes munkamenettel vagy tokennel érhető el; jogosulatlan hozzáférés esetén a rendszer HTTP 401/403 hibakóddal utasítja el a kérést.
+- **NFR-03 – Adatvédelem és titkok kezelése (Biztonság):** Jelszavak kizárólag biztonságos kriptográfiai hash formájában tárolhatók, és egyetlen környezeti kulcs sem kerülhet be a verziókezelőbe.
+- **NFR-04 – Használhatóság és tanulhatóság (Usability):** Egy új felhasználó külön betanítás nélkül, legfeljebb **3 kattintással** és **30 másodpercen** belül képes létrehozni egy új feladatot a projekt nézetből.
+- **NFR-05 – Karbantarthatóság és tesztelhetőség:** Az üzleti logika fő útvonalai automatizált egység- és integrációs tesztekkel fedettek, minimum **70%-os** kódlefedettség (code coverage) mellett.
+- **NFR-06 – Megfigyelhetőség (Observability):** Minden kritikus állapotváltozás és szerveroldali hiba strukturált naplóbejegyzést generál időbélyeggel, felhasználói azonosítóval és hibakóddal.
+
+## 5. Üzleti szabályok (Business Rules)
+
+- **BR-01 – Státuszátmeneti szabályok:** Egy feladat csak érvényes állapotok (`Backlog`, `In Progress`, `Review`, `Done`) között mozoghat. A `Done` állapotba helyezéshez kötelező, hogy a feladatnak legyen legalább címe és kijelölt felelőse.
+- **BR-02 – Jogosultsági korlátok:** Projekt tagokat hozzáadni, eltávolítani, illetve a projektet törölni kizárólag **Projekt owner / admin** szerepkörrel lehet. Normál **Projekt tag** csak a projekt feladatainak tartalmát és státuszát módosíthatja.
+- **BR-03 – Kötelező mezők:** Új feladat létrehozásakor a cím (`title`) nem lehet üres, és hossza **3 és 120 karakter** között kell legyen.
