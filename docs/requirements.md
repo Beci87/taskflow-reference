@@ -73,3 +73,27 @@
 1. **#3 Feladatok listázása (`High`):** Alapvető függőség és elsődleges üzleti érték, mert enélkül a felhasználó egyetlen későbbi funkció (létrehozás, módosítás) eredményét sem tudja vizuálisan ellenőrizni a felületen.
 2. **#4 Új feladat létrehozása (`High`):** Közvetlenül a listázásra épülő kritikus alapfunkció, amely nélkül a rendszer nem tölthető fel valódi adatokkal és a további életciklus-műveletek sem tesztelhetők.
 3. **#5 Feladat státuszának módosítása (`High`):** A feladatkezelő rendszer legfőbb munkafolyamat-értékét adja, amely kis fejlesztési kockázattal épül rá a már meglévő listázási és létrehozási funkciókra.
+
+## 8. Backlog Refinement – Következő heti munkacsomag (Top 4 story)
+
+A következő fejlesztési ciklusra kiválasztott, „Ready for Development” állapotba finomított 4 legfontosabb user story:
+
+1. **#3 Feladatok listázása**
+   - **Cél és AC:** Világos user story és ellenőrzőlistás acceptance criteria rögzítve.
+   - **Ismert függőség:** Nincs (ez az alapnézet, erre épül a többi funkció).
+   - **Nyitott stakeholder-kérdés:** *\[STAKEHOLDER DÖNTÉS SZÜKSÉGES\]* Alapértelmezetten milyen rendezési sorrendben (pl. létrehozás dátuma vagy prioritás szerint) jelenjenek meg a feladatok?
+
+2. **#4 Új feladat létrehozása**
+   - **Cél és AC:** Világos user story és Given–When–Then acceptance criteria rögzítve.
+   - **Ismert függőség:** Függ a `#3 Feladatok listázása` nézettől és a `#9 Technológiai stack` adatmodell-döntéstől.
+   - **Nyitott stakeholder-kérdés:** *\[STAKEHOLDER DÖNTÉS SZÜKSÉGES\]* Lehet-e múltbeli határidőt megadni új feladat rögzítésekor?
+
+3. **#5 Feladat státuszának módosítása**
+   - **Cél és AC:** Világos user story és Given–When–Then acceptance criteria rögzítve.
+   - **Ismert függőség:** Függ a `#4 Új feladat létrehozása` és a `#6 Feladat felelősének beállítása` funkcióktól (`BR-01` szabály miatt).
+   - **Nyitott stakeholder-kérdés:** Visszaléphet-e egy `Done` státuszú feladat `In Progress` állapotba, vagy csak újranyitással?
+
+4. **#6 Feladat felelősének beállítása**
+   - **Cél és AC:** Világos user story és ellenőrzőlistás acceptance criteria rögzítve.
+   - **Ismert függőség:** Függ a projekt taglista rendelkezésre állásától.
+   - **Nyitott stakeholder-kérdés:** Nincs nyitott kérdés, a követelmény egyértelmű.

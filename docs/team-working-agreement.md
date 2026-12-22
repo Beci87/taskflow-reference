@@ -21,3 +21,11 @@ A work item is Done when:
 - [ ] no secret or local-only file is committed;
 - [ ] another team member can understand what changed;
 - [ ] the Issue and Project status reflect reality.
+
+## Definition of Done – Week 2 (Requirements & Backlog quality)
+A követelmény- és backlog-elem akkor tekinthető késznek (Refined / Done), ha:
+- [ ] kapcsolódik egyértelműen azonosított stakeholderhez és scope-hoz (`docs/requirements.md`);
+- [ ] a funkcionális elem szerep–cél–érték (`Mint ..., szeretném ..., hogy ...`) formátumú user story-ként van megfogalmazva;
+- [ ] átment az INVEST ellenőrzésen, és a túl nagy elemek önállóan értékelhető kisebb story-kra lettek bontva;
+- [ ] rendelkezik legalább 2 tesztelhető Acceptance Criteriával (köztük releváns negatív vagy határesettel);
+- [ ] a nyitott kérdések és függőségek jelölve vannak, valamint be van állítva a prioritás a Project táblán.
