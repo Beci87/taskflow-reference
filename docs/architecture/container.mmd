@@ -1,0 +1,25 @@
+C4Container
+  title TaskFlow – C4 Container Diagram (Alkalmazás- és adattároló egységek)
+
+  Person(member, "Projekt tag", "Feladatokat kezel, szűr és kommentel.")
+  Person(admin, "Projektadminisztrátor", "Projekteket, tagokat és szerepköröket kezel.")
+
+  System_Boundary(taskflow_boundary, "TaskFlow Rendszerhatár") {
+    Container(web_ui, "Web UI", "SPA / Frontend", "Megjeleníti a projekt nézeteket, feladatlistákat és űrlapokat, valamint kezeli a felhasználói interakciókat.")
+    Container(api, "Application / API", "Backend REST API", "Végrehajtja az üzleti szabályokat, jogosultság-ellenőrzést, validációt és állapotátmeneteket.")
+    ContainerDb(db, "Relational Database", "SQL Adatbázis", "Tartósan tárolja a projekteket, feladatokat, felhasználókat, megjegyzéseket és audit naplókat.")
+  }
+
+  System_Ext(auth, "Külső Hitelesítési Szolgáltató (IdP)", "Felhasználói azonosítást és token kiállítást végez.")
+  System_Ext(email, "E-mail Értesítő Szolgáltatás", "Rendszerüzeneteket és értesítéseket továbbít.")
+
+  Rel(member, web_ui, "Használja a felületet", "HTTPS")
+  Rel(admin, web_ui, "Adminisztrálja a projektet", "HTTPS")
+
+  Rel(web_ui, api, "API kéréseket küld és adatokat kér le", "HTTPS / JSON")
+  Rel(api, db, "Olvas és ír perzisztens adatokat", "SQL / TCP")
+
+  Rel(api, auth, "Ellenőrzi a munkamenetet és hitelesít", "OIDC / HTTPS")
+  Rel(api, email, "Értesítéseket küld eseményekről", "SMTP / HTTPS")
+
+  UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
