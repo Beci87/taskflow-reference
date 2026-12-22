@@ -1,0 +1,17 @@
+C4Context
+  title TaskFlow – C4 System Context Diagram (Rendszerkontextus)
+
+  Person(member, "Projekt tag", "Feladatokat hoz létre, kezel, státuszt frissít és megjegyzéseket ír.")
+  Person(admin, "Projektadminisztrátor", "Projekteket hoz létre, kezeli a tagokat, szerepköröket és jogosultságokat.")
+
+  System(taskflow, "TaskFlow", "Csapatok számára készült feladat- és issue-kezelő webalkalmazás.")
+
+  System_Ext(auth, "Külső Hitelesítési Szolgáltató (OAuth / IdP)", "Felhasználói azonosítást és bejelentkezést biztosít (opcionális SSO).")
+  System_Ext(email, "E-mail Értesítő Szolgáltatás", "Rendszerüzeneteket és értesítéseket továbbít a felhasználóknak.")
+
+  Rel(member, taskflow, "Feladatokat kezel, szűr és kommentel", "HTTPS")
+  Rel(admin, taskflow, "Projektet és csapattagokat adminisztrál", "HTTPS")
+  Rel(taskflow, auth, "Hitelesíti a felhasználókat", "OIDC / HTTPS")
+  Rel(taskflow, email, "Értesítéseket küld", "SMTP / HTTPS")
+
+  UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
