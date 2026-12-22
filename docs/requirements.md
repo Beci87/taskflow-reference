@@ -121,3 +121,38 @@ A következő fejlesztési ciklusra kiválasztott, „Ready for Development” �
 
 - **Mért követelmény:** `NFR-01` – A feladatlista betöltési válaszideje 200 tételig 95%-ban **500 ms** alatt maradjon.
 - **Mérési módszer és eszköz:** Automatizált API terheléses teszt (pl. k6 vagy JMeter segítségével) 200 előre generált tesztfeladattal, a `p95` (95. percentilis) válaszidő naplózásával a CI folyamatban vagy staging környezetben.
+
+## 11. AI-assisted Development – Kontrollált AI-validációs példa (10.1)
+
+### 11.1 Kiinduló gyenge story és az AI nyers javaslata
+- **Kiinduló gyenge story:** *„Felhasználóként szeretnék jó keresést.”*
+- **AI nyers javaslata:**
+  - **User Story:** *Mint bejelentkezett felhasználó, szeretnék kulcsszóra keresni és több szempont szerint szűrni a feladatok között egy legördülő menüben, hogy gyorsan megtaláljam a nekem szóló teendőket.*
+  - **Acceptance Criteria (nyers):**
+    1. A felhasználó beír egy kulcsszót a jobb felső sarokban lévő kék keresősávba, és megjelennek a találatok.
+    2. A rendszer a leírásban és a kommentekben is keres, valamint automatikusan törli a 30 napnál régebbi keresési előzményeket.
+    3. A találatok prioritás és határidő szerint szűrhetők.
+    4. *(Negatív eset)* Ha nincs találat, a rendszer megjeleníti a „Nincs találat” üzenetet.
+    5. *(Negatív eset)* Ha a felhasználó 1 karakternél rövidebb kifejezést ír be, nem indul el keresés.
+  - **NFR javaslatok (nyers):**
+    1. A keresés legyen nagyon gyors.
+    2. A keresőszolgáltatás legyen megbízható és mindig elérhető.
+    3. A keresés ne terhelje túl az adatbázist.
+
+---
+
+### 11.2 Emberi validáció és finomítás (5 lépéses ellenőrzés)
+
+1. **Nem megadott üzleti szabályt feltételező javaslatok jelölése:**
+   - *„…kommentekben is keres, valamint automatikusan törli a 30 napnál régebbi keresési előzményeket.”* – Sem a kommentekben való keresés, sem a keresési előzmények tárolása/törlése nem szerepel a TaskFlow követelményeiben (`FR-07`).
+2. **Felesleges vagy túl részletes UI-előírások törlése:**
+   - Törölve: *„legördülő menüben”* és *„jobb felső sarokban lévő kék keresősávba”* (belső felületi/design részletek, amelyek nem tartoznak a funkcionális elfogadási kritériumokhoz).
+3. **Homályos NFR-jelzők mérhetővé alakítása:**
+   - *„nagyon gyors”* -> A keresési válaszidő 500 feladatig 95%-ban **300 ms** alatt maradjon (`p95 < 300 ms`).
+   - *„megbízható és mindig elérhető”* -> A keresési végpont rendelkezésre állása érje el a **99,5%-ot** havi szinten, és adatbázis-hiba esetén strukturált HTTP 503 választ adjon.
+4. **Összehasonlítás (AI nyers verzió vs. Végleges emberi verzió):**
+   - **Végleges User Story:** *Mint projekt tag, szeretném kulcsszó (cím alapján) és attribútumok (státusz, felelős, prioritás) szerint szűrni a projekt feladatait, hogy gyorsan megtaláljam a releváns teendőket.*
+   - **Végleges AC-k:** Csak a címre és a meglévő attribútumokra (`FR-07`) vonatkozó, UI-független kritériumok maradtak meg a két negatív esettel együtt.
+5. **Elfogadott és elutasított AI-javaslatok összegzése indoklással:**
+   - **Elfogadva:** A kulcsszavas keresés és attribútum-alapú szűrés szétválasztása, valamint a két negatív eset (üres találati lista és túl rövid keresőkifejezés) kezelése, mert ezek valódi határeseteket fednek le.
+   - **Elutasítva:** A keresési előzmények kezelése (nem létező üzleti szabály / scope creep), valamint a konkrét UI-elemekre („kék keresősáv”, „legördülő menü”) vonatkozó előírások, mert ezek korlátozzák a későbbi UI-tervezést.
