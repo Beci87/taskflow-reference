@@ -97,3 +97,15 @@ A következő fejlesztési ciklusra kiválasztott, „Ready for Development” �
    - **Cél és AC:** Világos user story és ellenőrzőlistás acceptance criteria rögzítve.
    - **Ismert függőség:** Függ a projekt taglista rendelkezésre állásától.
    - **Nyitott stakeholder-kérdés:** Nincs nyitott kérdés, a követelmény egyértelmű.
+
+## 9. Egyszerű User Journey (Fő felhasználói folyamat)
+
+1. **Belépés és áttekintés:** A projekt tag megnyitja a projektet, és a feladatlistában (`FR-01`) áttekinti az aktuális teendőket.
+2. **Új feladat rögzítése:** Új feladatot hoz létre (`FR-02`) címmel, leírással és prioritással, amely `Backlog` státuszba kerül.
+3. **Kiosztás és munkavégzés:** Felelőst rendel a feladathoz (`FR-05`), majd `In Progress` állapotba állítja (`FR-04`).
+4. **Egyeztetés és lezárás:** Megjegyzést fűz a feladathoz (`FR-06`), elvégzi a teendőt, és `Review` után `Done` státuszba helyezi (`BR-01`).
+
+## 10. Quality Requirement (NFR-01) előzetes mérési terve
+
+- **Mért követelmény:** `NFR-01` – A feladatlista betöltési válaszideje 200 tételig 95%-ban **500 ms** alatt maradjon.
+- **Mérési módszer és eszköz:** Automatizált API terheléses teszt (pl. k6 vagy JMeter segítségével) 200 előre generált tesztfeladattal, a `p95` (95. percentilis) válaszidő naplózásával a CI folyamatban vagy staging környezetben.
