@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor User as Projekt tag
+    participant UI as Web UI
+    participant API as Application / API
+    participant Auth as Identity & Access
+    participant Tasks as Tasks modul
+    participant DB as Relational Database
+
+    User->>UI: Kitölti az új feladat űrlapot (cím, leírás, prioritás) és ment
+    UI->>API: POST /projects/{id}/tasks (JSON + session token)
+    API->>Auth: Jogosultság ellenőrzése (tagja-e a projektnek?)
+
+    alt Jogosulatlan felhasználó (Negatív ág)
+        Auth-->>API: Hozzáférés megtagadva (Unauthorized / Forbidden)
+        API-->>UI: HTTP 403 Forbidden (hibaüzenet)
+        UI-->>User: Hibaüzenet megjelenítése: nincs jogosultsága a művelethez
+    else Érvényes projekt tag (Happy path)
+        Auth-->>API: Jogosultság jóváhagyva
+        API->>Tasks: Feladat létrehozása és validálása (cím hossza 3–120 karakter)
+        Tasks->>DB: INSERT új Task rekord (státusz: Backlog)
+        DB-->>Tasks: Mentett rekord visszaadása (ID-val)
+        Tasks-->>API: Létrehozott feladat objektum
+        API-->>UI: HTTP 201 Created (JSON)
+        UI-->>User: Feladat megjelenítése a Backlog listában
+    end
