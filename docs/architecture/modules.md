@@ -36,3 +36,12 @@ Ez a dokumentum a backend (`Application / API` container) belső moduláris fel�
   - **Java / Spring esetén:** `ArchUnit` tesztek (automatikusan ellenőrzik a csomagok közötti hívási irányokat).
   - **Python esetén:** `import-linter` szerződések (contracts) futtatása a CI pipeline-ban.
 - **Végrehajtás:** A szabályellenőrzés minden Pull Request nyitásakor automatikusan lefut a GitHub Actions-ben, és szabálysértés esetén blokkolja a merge-et.
+
+## 4. Dependency Rule-ok automatikus ellenőrzésének terve
+
+- **Cél:** A modulhatárok (`Identity & Access`, `Projects`, `Tasks`, `Comments`, `Notifications`) és a függőségi szabályok automatikus védelme a CI folyamatban.
+- **Tervezett eszközök (technológiai stacktől függően):**
+  - **TypeScript / Node.js esetén:** `dependency-cruiser` vagy `eslint-plugin-boundaries` (tiltja a körkörös függőségeket és a `Tasks -> Comments` irányú importokat).
+  - **Java / Spring esetén:** `ArchUnit` tesztek (automatikusan ellenőrzik a csomagok közötti hívási irányokat).
+  - **Python esetén:** `import-linter` szerződések (contracts) futtatása a CI pipeline-ban.
+- **Végrehajtás:** A szabályellenőrzés minden Pull Request nyitásakor automatikusan lefut a GitHub Actions-ben, és szabálysértés esetén blokkolja a merge-et.

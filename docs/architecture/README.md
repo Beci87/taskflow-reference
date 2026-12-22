@@ -24,3 +24,8 @@ Ez a könyvtár a TaskFlow rendszer magas szintű architekturális döntéseit, 
 - **Deployment Diagram:** [`deployment.svg`](deployment.svg) ([forrás: `deployment.mmd`](deployment.mmd)) – Fejlesztői, teszt (CI) és éles környezetek felépítése.
 - **Quality Attribute Scenario:** Lásd a [`drivers.md`](drivers.md) dokumentum végén (`NFR-01`).
 - **Automatizált dependency-ellenőrzés terve:** Lásd a [`modules.md`](modules.md) 4. fejezetében.
+
+## 4. Haladó kiegészítések (8.2)
+- **Deployment Diagram:** [`deployment.svg`](deployment.svg) ([forrás: `deployment.mmd`](deployment.mmd)) – Fejlesztői, teszt (CI) és éles környezetek felépítése.
+- **Quality Attribute Scenario:** Lásd a [`drivers.md`](drivers.md) dokumentum végén (`NFR-01`).
+- **Automatizált dependency-ellenőrzés terve:** Lásd a [`modules.md`](modules.md) 4. fejezetében.

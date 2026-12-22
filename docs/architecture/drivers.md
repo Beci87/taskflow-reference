@@ -19,3 +19,12 @@ Ez a dokumentum a `docs/requirements.md` követelményei és a projekt korlátai
 - **Artifact:** `Application / API` (`Tasks` modul) és a `Relational Database`.
 - **Response:** A rendszer szerveroldalon szűri az eredményeket és visszaadja a feladatlistát.
 - **Response Measure:** A kérések **95%-a 500 ms alatt** (`p95 < 500 ms`) sikeresen lefut (`NFR-01`).
+
+## Quality Attribute Scenario (Kritikus NFR-01 – Teljesítmény)
+
+- **Source of Stimulus:** Bejelentkezett projekt tagok (egyszerre max. 20 aktív felhasználó).
+- **Stimulus:** A projekt feladatlistájának lekérdezése és szűrése státusz/prioritás alapján (`FR-01`, `FR-07`).
+- **Environment:** Normál üzemi terhelés, 200 rögzített feladatot tartalmazó projekt adatbázisban.
+- **Artifact:** `Application / API` (`Tasks` modul) és a `Relational Database`.
+- **Response:** A rendszer szerveroldalon szűri az eredményeket és visszaadja a feladatlistát.
+- **Response Measure:** A kérések **95%-a 500 ms alatt** (`p95 < 500 ms`) sikeresen lefut (`NFR-01`).
