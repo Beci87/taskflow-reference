@@ -51,3 +51,35 @@ Minden ID-val címzett végponton kötelező szerveroldali jogosultság-ellenőr
 4. **[REVIEW-04] Akadálymentes fókuszkezelés modális űrlap megnyitásakor**
    - **Probléma:** A `wireframes.md` nem jelölte, hová kerül a billentyűzetfókusz az `+ Új feladat` gomb megnyomásakor.
    - **Feloldás (Javítva):** Modális ablak nyitásakor a fókusz automatikusan a `Cím` beviteli mezőre ugrik, sikertelen validáció után pedig az első hibás mezőre helyeződik át.
+
+---
+
+## 5. AI-assisted Design – Kontrollált AI-validációs példa (10.1)
+
+### 5.1 Bemeneti User Story és az AI nyers javaslatai
+- **Kiválasztott story:** `#5 Feladat státuszának módosítása` (`FR-04`, `BR-01`) – *Mint projekt tag, szeretném módosítani a feladatok állapotát (`BACKLOG`, `IN_PROGRESS`, `REVIEW`, `DONE`), hogy a projekt tábla mindig a munka valós készültségi fokát tükrözze.* (AC-1: érvényes státuszváltás; AC-2: felelős nélküli feladat nem tehető `DONE` státuszba.)
+- **AI nyers javaslatai (3 részre bontva):**
+  1. **Entitás / attribútum javaslatok:**
+     - `Task.status` (`ENUM: BACKLOG, IN_PROGRESS, REVIEW, DONE`) – *[Supported by requirement: FR-04, AC-1]*
+     - `Task.assignee_user_id` (`UUID, nullable`) – *[Supported by requirement: BR-01, AC-2]*
+     - `Task.updated_at` (`DATETIME`) – *[Reasonable design inference: auditálhatóság és rendezés]*
+     - `Task.completed_at` (`DATETIME`) és `User.phone_number` (SMS értesítéshez) – *[Unsupported scope expansion]*
+     - `TaskStatusHistory` külön audit tábla minden átmenet naplózásához – *[Unsupported scope expansion: 2. héten Out of scope-ra tettük]*
+  2. **Endpoint javaslat:**
+     - `POST /changeTaskStatus?id={taskId}&newStatus=DONE` -> válasz: `200 OK` (még hiba esetén is `{ "success": false, "message": "No assignee" }` JSON-nel).
+  3. **Wireframe state lista:**
+     - `BoardView` (oszlopok megjelenítése), `DragAndDropSuccess` (sikeres áthúzás).
+
+---
+
+### 5.2 Emberi validáció és finomítás (4 ellenőrzési szempont szerint)
+
+1. **Felesleges vagy érzékeny mezők kiszűrése (`User` / `Task`):**
+   - **Elutasítva:** A `User.phone_number` érzékeny személyes adat (PII), amelyre semmilyen követelmény nincs (data-minimization sértés). A `Task.completed_at` és a külön `TaskStatusHistory` tábla pedig nem kért funkció (*Unsupported scope expansion*).
+2. **Resource ownership / authorization (BOLA) hiba az endpoint-javaslatban:**
+   - **Javítva:** Az AI javaslata nem tartalmazott jogosultság-ellenőrzést. A végpontnak ellenőriznie kell, hogy a hívó felhasználó aktív `Membership` rekorddal rendelkezik-e a feladat projektjében (különben `403 Forbidden`).
+3. **HTTP metódus és státuszkód szemantika javítása:**
+   - **Hibás az AI javaslatban:** A `POST /changeTaskStatus?id=...` RPC-stílusú URL sérti a REST konvenciókat, és a `200 OK` visszaadása üzleti szabályszegés esetén hibás HTTP szemantika.
+   - **Végleges emberi verzió:** Idempotens részleges frissítés **`PATCH /tasks/{taskId}`** útvonalon (`{ "status": "DONE" }` body-val), amely sikeres esetben `200 OK`, míg felelős nélküli `DONE` kísérlet esetén **`409 Conflict`** (RFC 9457 `application/problem+json`) hibaválaszt ad.
+4. **UI és Accessibility hiányosságok pótlása:**
+   - **Hiányzott az AI listájából:** A hibaállapot (`Validation / Business rule error` visszajelzés, ha felelős nélkül próbálják `DONE`-ba tenni a kártyát), a `Loading` állapot és a billentyűzetes hozzáférhetőség (a drag-and-drop mellett kötelező egy billentyűzettel is kezelhető státuszválasztó `<select>` legördülő menü a feladat részleteinél).
