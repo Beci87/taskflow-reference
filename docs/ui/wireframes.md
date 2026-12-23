@@ -102,3 +102,14 @@ Ez a dokumentum a **`#4 Új feladat létrehozása`** user story három fő képe
 
 - **Board oszlopok viselkedése:** Keskeny mobilképernyőn a 4 oszlopos vízszintes elrendezés helyett az oszlopok **egymás alá rendeződnek (függőleges stack)**, vagy felül egy **státuszváltó fülsor (Tab bar: `Backlog | In Progress | Review | Done`)** segítségével egyszerre csak egy státusz listája látható, elkerülve a vízszintes görgetést.
 - **Create Task űrlap viselkedése:** A modális ablak **teljes képernyős (full-screen sheet)** nézetté alakul; a egymás melletti `Prioritás` és `Felelős` mezők **egymás alá (100% szélességre)** kerülnek, a `[ Mentés ]` és `[ Mégse ]` gombok pedig teljes szélességben, egymás alatt jelennek meg a kényelmes érintéses kezelhetőségért.
+
+---
+
+## 5. Kiegészítő UI-állapotok és Accessibility szabályok (Cross-Layer Review alapján)
+
+- **Loading állapot:** A `[ Mentés ]` gomb megnyomásakor a gomb letiltott (`disabled`) állapotba vált *„Mentés folyamatban...”* szöveggel, megakadályozva a duplikált `POST /projects/{projectId}/tasks` kéréseket.
+- **Server Error (`500`) állapot:** Váratlan szerverhiba esetén felső hibaüzenet sáv jelenik meg (*„Váratlan hiba történt a mentés során. Kérjük, próbálja újra!”*), az űrlapon kitöltött adatok elvesztése nélkül.
+- **Accessibility (Billentyűzet és képernyőolvasó):**
+  - Fókuszsorrend: `Cím -> Leírás -> Prioritás -> Felelős -> Mégse -> Mentés` (`Esc` bezárja az űrlapot).
+  - Minden mező explicit `<label>` címkével és hibás esetben `aria-invalid="true"` jelöléssel rendelkezik; a hibaüzenet szövegesen és ikonnal is megjelenik (nem csak piros színnel).
+  - Mobil nézetben minden interaktív vezérlő legalább `44x44 px` érintési célmérettel készül.
