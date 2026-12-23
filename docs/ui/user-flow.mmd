@@ -1,0 +1,12 @@
+flowchart TD
+    Start([Projekt megnyitása]) --> LoadTasks["GET /projects/{id}/tasks<br/>Feladatlista / Board nézet betöltése"]
+    LoadTasks --> ClickNew["Felhasználó rákattint az<br/>'+ Új feladat' (Primary Action) gombra"]
+    ClickNew --> OpenForm["Create Task űrlap megjelenítése<br/>(Cím, Leírás, Prioritás, Felelős)"]
+    OpenForm --> Decision{"Művelet választása"}
+    Decision -- "Mégse / Vissza (Cancel)" --> LoadTasks
+    Decision -- "Mentés (Save)" --> PostApi["POST /projects/{id}/tasks"]
+    PostApi --> ApiCheck{"API válasz"}
+    ApiCheck -- "400 / 403 Hiba (ProblemDetails)" --> ShowError["Validation / Error állapot:<br/>Mezőszintű hibaüzenet megjelenítése<br/>(űrlap adatok megőrzése)"]
+    ShowError --> OpenForm
+    ApiCheck -- "201 Created" --> Success["Feedback üzenet: 'Feladat sikeresen létrehozva'<br/>+ Kártya megjelenik a BACKLOG oszlopban"]
+    Success --> LoadTasks
