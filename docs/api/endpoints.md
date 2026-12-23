@@ -39,3 +39,18 @@ A túlzott előretervezés elkerülése érdekében csak az alábbi, követelmé
 - **Idempotens műveletek (`GET`, `PATCH`, `DELETE`):** Többszöri azonos kérés esetén sem hoznak létre duplikált erőforrást vagy nem kívánt mellékhatást.
 - **Nem idempotens műveletek (`POST`):** Minden sikeres kérés új erőforrást hoz létre (`201 Created`).
 - **Gyakori hibaválaszok:** `400 Bad Request` (validációs hiba, pl. túl rövid cím), `401 Unauthorized` (hiányzó/lejárt munkamenet), `403 Forbidden` (nincs projekt-tagság vagy `ADMIN` jogkör), `404 Not Found` (nem létező erőforrás), `409 Conflict` (üzleti szabály megsértése, pl. felelős nélküli `DONE` státusz).
+
+---
+
+## 4. Egységes API Error Catalog (RFC 9457 Problem Details – 8.2)
+
+Minden `4xx` és `5xx` hibaválasz egységes `application/problem+json` formátumban, az alábbi hibatípusokkal tér vissza:
+
+| HTTP Státusz | `type` URI azonosító | `title` | Mikor fordul elő? |
+| :--- | :--- | :--- | :--- |
+| **`400 Bad Request`** | `https://taskflow.local` | `Validation Failed` | Hiányzó kötelező mező, túl rövid/hosszú `title` (`<3` vagy `>120`), vagy érvénytelen `enum` érték. |
+| **`401 Unauthorized`** | `https://taskflow.local` | `Authentication Required` | Hiányzó, érvénytelen vagy lejárt hitelesítési token / munkamenet. |
+| **`403 Forbidden`** | `https://taskflow.local` | `Forbidden` | BOLA/jogosultsági hiba: a felhasználó nem tagja a projektnek, vagy nem `ADMIN` egy admin-szintű műveletnél. |
+| **`404 Not Found`** | `https://taskflow.local` | `Resource Not Found` | A megadott `projectId` vagy `taskId` nem létezik. |
+| **`409 Conflict`** | `https://taskflow.local` | `Business Rule Violation` | Üzleti szabály megsértése (pl. felelős nélküli feladat `DONE` státuszba állítása – `BR-01`, vagy az utolsó `ADMIN` eltávolítása). |
+| **`500 Internal Server Error`** | `https://taskflow.local` | `Internal Server Error` | Váratlan szerveroldali hiba (belső stack trace elrejtve, `correlationId` naplózva). |

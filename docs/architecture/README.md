@@ -14,6 +14,7 @@ Ez a könyvtár a TaskFlow rendszer magas szintű architekturális döntéseit, 
 ## 2. Architecture Decision Records (ADR)
 
 - **[ADR-001: Moduláris monolit architektúra alkalmazása](adr/0001-modular-monolith.md)** – *Status: Accepted*
+- **[ADR-002: Egységes RFC 9457 Problem Details hibakezelés és BOLA ellenőrzés](adr/0002-rfc9457-problem-details-and-bola-guard.md)** – *Status: Accepted*
 
 ## 3. Architecture Review Összegzés (3. hét)
 

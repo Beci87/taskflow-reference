@@ -32,3 +32,18 @@
 - **Első normálforma (1NF):** Teljesül. Minden entitás rendelkezik egyedi elsődleges kulccsal (`PK`), és minden attribútum atomi (nincsenek többértékű mezők vagy vesszővel elválasztott listák; a N:M kapcsolat a `MEMBERSHIP` táblával lett felbontva).
 - **Második normálforma (2NF):** Teljesül. Az egyetlen összetett kulcsú táblában (`MEMBERSHIP(project_id, user_id)`) a nem-kulcs attribútumok (`role`, `joined_at`) a teljes kompozit kulcstól függenek, nem csak az egyik felétől (nincs részleges függőség).
 - **Harmadik normálforma (3NF):** Teljesül. Egyetlen táblában sincs tranzitív függőség nem-kulcs attribútumok között (például a `TASK` tábla nem tárolja redundánsan a projekt nevét vagy a felelős e-mail címét, csak a `project_id` és `assignee_user_id` azonosítókat).
+
+---
+
+## 3. Data Dictionary és Privacy / Data-Minimization Megjegyzések (8.2)
+
+| Tábla.Mező | Típus | Kötelező? | Privacy / Data-Minimization besorolás |
+| :--- | :--- | :--- | :--- |
+| `USER.id` | `UUID` | Igen | Technikai azonosító (nem érzékeny személyes adat). |
+| `USER.email` | `VARCHAR(255)` | Igen | **PII (Személyes adat):** Kizárólag bejelentkezéshez és értesítésekhez használt; publikus feladatlistákban nem jelenítjük meg, csak a projekt taglistájában. |
+| `USER.display_name` | `VARCHAR(100)` | Igen | **PII (Minimális azonosítás):** Teljes név/lakcím/telefonszám gyűjtése tudatosan mellőzve (data-minimization). |
+| `PROJECT.name` | `VARCHAR(120)` | Igen | Üzleti munkaterület neve (csak projekt tagok számára látható). |
+| `MEMBERSHIP.role` | `ENUM` | Igen | Jogosultsági szerepkör (`MEMBER` / `ADMIN`). |
+| `TASK.title` | `VARCHAR(120)` | Igen | Munkaelem rövid címe (`3–120` karakter). |
+| `TASK.description` | `TEXT` | Nem | Munkaelem leírása (figyelmeztetés a felhasználóknak: érzékeny jelszavakat/titkokat ne írjanak ide). |
+| `TASK.assignee_user_id` | `UUID` | Nem | Hivatkozás a felelős `USER.id` azonosítójára (`ON DELETE SET NULL`). |
