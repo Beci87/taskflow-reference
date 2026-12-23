@@ -1,0 +1,38 @@
+erDiagram
+    USER {
+        uuid id PK
+        string email UK "NOT NULL, UNIQUE"
+        string display_name "NOT NULL"
+        datetime created_at "NOT NULL"
+    }
+
+    PROJECT {
+        uuid id PK
+        string name "NOT NULL"
+        string description "NULLABLE"
+        datetime created_at "NOT NULL"
+    }
+
+    MEMBERSHIP {
+        uuid project_id PK, FK "NOT NULL"
+        uuid user_id PK, FK "NOT NULL"
+        enum role "NOT NULL (MEMBER | ADMIN)"
+        datetime joined_at "NOT NULL"
+    }
+
+    TASK {
+        uuid id PK
+        uuid project_id FK "NOT NULL"
+        string title "NOT NULL (3..120 chars)"
+        string description "NULLABLE"
+        enum status "NOT NULL (BACKLOG | IN_PROGRESS | REVIEW | DONE)"
+        enum priority "NOT NULL (LOW | MEDIUM | HIGH)"
+        uuid assignee_user_id FK "NULLABLE"
+        datetime created_at "NOT NULL"
+        datetime updated_at "NOT NULL"
+    }
+
+    USER ||--o{ MEMBERSHIP : "tagja (1:N)"
+    PROJECT ||--|{ MEMBERSHIP : "rendelkezik tagokkal (1:N)"
+    PROJECT ||--o{ TASK : "tartalmaz (1:N)"
+    USER |o--o{ TASK : "felelőse lehet (0..1:N)"
