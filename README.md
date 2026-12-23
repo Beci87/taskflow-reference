@@ -19,9 +19,8 @@ Week 5 – vertical slice implementation (`#4 Create task`), code quality baseli
 - [REST API Contract (OpenAPI)](docs/api/openapi.yaml)
 - [UI User Flow & Wireframes](docs/ui/wireframes.md)
 
-## Development & Quality Checks
-- **Code quality & lint check:** `./scripts/quality-check.sh` (konfiguráció: `.editorconfig`, `package.json`, `scripts/quality-check.sh`)
-- Run ./scripts/quality-check.sh before opening a PR (never commit secrets).
+- Run `./scripts/quality-check.sh` before opening a PR.
+- Never commit secrets or `.env` files to the repository.
 
 ## Out of scope (Féléves korlátok)
 A projekt keretében ebben a félévben nem vállaljuk:
