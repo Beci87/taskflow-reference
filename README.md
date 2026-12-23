@@ -9,7 +9,7 @@ A small team task and issue management application used to demonstrate modern so
 Week 4 – data model, REST API contract, and UI wireframes completed.
 
 ## Project board
-- [TaskFlow GitHub Project](https://github.com)
+- [TaskFlow GitHub Project](https://github.com/users/Beci87/projects/1)
 
 ## Documentation
 - [Team working agreement](docs/team-working-agreement.md)
