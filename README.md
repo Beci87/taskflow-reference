@@ -6,15 +6,18 @@ TaskFlow is the reference project of the Software Systems Development Technologi
 A small team task and issue management application used to demonstrate modern software engineering practices.
 
 ## Current status
-Week 1 – project setup and initial backlog.
+Week 4 – data model, REST API contract, and UI wireframes completed.
 
 ## Project board
-- [TaskFlow GitHub Project](https://github.com/users/Beci87/projects/1)
+- [TaskFlow GitHub Project](https://github.com)
 
 ## Documentation
 - [Team working agreement](docs/team-working-agreement.md)
 - [Requirements specification](docs/requirements.md)
-- [System architecture - [Team working agreement](docs/team-working-agreement.md) ADRs](docs/architecture/README.md)
+- [System architecture & ADRs](docs/architecture/README.md)
+- [Design & Data Model (Week 4)](docs/design/traceability.md)
+- [REST API Contract (OpenAPI)](docs/api/openapi.yaml)
+- [UI User Flow & Wireframes](docs/ui/wireframes.md)
 
 ## Development
 The implementation stack will be finalized later. Never commit secrets to the repository.
