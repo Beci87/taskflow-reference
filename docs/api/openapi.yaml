@@ -1,0 +1,196 @@
+openapi: 3.1.0
+info:
+  title: TaskFlow API
+  version: 0.1.0
+  description: >
+    A TaskFlow feladat- és issue-kezelő alkalmazás REST API szerződése.
+    (Megjegyzés: az eszközkompatibilitás miatt OpenAPI 3.1.0 verziót használunk.)
+servers:
+  - url: https://taskflow.local
+    description: Fejlesztői és teszt API szerver
+
+paths:
+  /projects/{projectId}/tasks:
+    post:
+      summary: Új feladat létrehozása a projektben
+      description: >
+        Új feladatot hoz létre a megadott projektben BACKLOG kezdőállapottal.
+        A művelethez a felhasználónak a projekt aktív tagjának kell lennie.
+        Kapcsolódó user story: #4 Új feladat létrehozása (FR-02, BR-03).
+      operationId: createProjectTask
+      tags:
+        - Tasks
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          description: A célprojekt egyedi azonosítója (UUID).
+          schema:
+            type: string
+            format: uuid
+            example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskRequest'
+      responses:
+        '201':
+          description: A feladat sikeresen létrejött (BACKLOG státusszal).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+        '400':
+          description: Érvénytelen bemeneti adatok (validációs hiba, pl. üres vagy túl rövid cím).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: "https://taskflow.local"
+                title: "Validation Failed"
+                status: 400
+                detail: "A feladat címének 3 és 120 karakter között kell lennie."
+                instance: "/projects/3fa85f64-5717-4562-b3fc-2c963f66afa6/tasks"
+                errors:
+                  title:
+                    - "A cím hossza legalább 3 karakter kell legyen."
+        '403':
+          description: Jogosulatlan hozzáférés (a felhasználó nem tagja a projektnek, vagy nem projekt tag a kijelölt felelős).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: "https://taskflow.local"
+                title: "Forbidden"
+                status: 403
+                detail: "Nincs jogosultsága feladatot létrehozni ebben a projektben."
+                instance: "/projects/3fa85f64-5717-4562-b3fc-2c963f66afa6/tasks"
+
+components:
+  schemas:
+    CreateTaskRequest:
+      type: object
+      description: Új feladat létrehozásához szükséges kliens oldali DTO (belső mezők nélkül).
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 120
+          description: A feladat rövid, beszédes címe (BR-03 és #4 AC-2 alapján).
+          example: "API végpontok dokumentálása"
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 2000
+          description: Opcionális részletes leírás a feladathoz.
+          example: "Az OpenAPI 3.1.0 specifikáció elkészítése a POST /tasks végponthoz."
+        priority:
+          type: string
+          enum:
+            - LOW
+            - MEDIUM
+            - HIGH
+          default: MEDIUM
+          description: A feladat prioritási szintje.
+          example: "HIGH"
+        assigneeUserId:
+          type:
+            - string
+            - 'null'
+          format: uuid
+          description: Opcionális felelős felhasználó azonosítója (csak a projekt aktív tagja lehet).
+          example: null
+
+    TaskResponse:
+      type: object
+      description: Létrehozott vagy lekérdezett feladat kliens felé publikált reprezentációja.
+      required:
+        - id
+        - projectId
+        - title
+        - status
+        - priority
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
+        projectId:
+          type: string
+          format: uuid
+          example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        title:
+          type: string
+          example: "API végpontok dokumentálása"
+        description:
+          type:
+            - string
+            - 'null'
+          example: "Az OpenAPI 3.1.0 specifikáció elkészítése a POST /tasks végponthoz."
+        status:
+          type: string
+          enum:
+            - BACKLOG
+            - IN_PROGRESS
+            - REVIEW
+            - DONE
+          example: "BACKLOG"
+        priority:
+          type: string
+          enum:
+            - LOW
+            - MEDIUM
+            - HIGH
+          example: "HIGH"
+        assigneeUserId:
+          type:
+            - string
+            - 'null'
+          format: uuid
+          example: null
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-12-23T12:40:00Z"
+
+    ProblemDetails:
+      type: object
+      description: RFC 9457 / RFC 7807 szabványú strukturált hibaválasz objektum.
+      required:
+        - type
+        - title
+        - status
+        - detail
+      properties:
+        type:
+          type: string
+          format: uri
+          description: A hibatípust azonosító URI.
+        title:
+          type: string
+          description: Rövid, ember által olvasható összefoglaló a hibatípusról.
+        status:
+          type: integer
+          format: int32
+          description: A HTTP státuszkód.
+        detail:
+          type: string
+          description: A konkrét hibaesetre szabott részletes magyarázat.
+        instance:
+          type: string
+          description: Az érintett kérés útvonala.
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: Opcionális mezőszintű validációs hibaüzenetek.
