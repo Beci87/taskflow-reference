@@ -21,7 +21,7 @@ Week 5 – vertical slice implementation (`#4 Create task`), code quality baseli
 
 ## Development & Quality Checks
 - **Code quality & lint check:** `./scripts/quality-check.sh` (konfiguráció: `.editorconfig`, `package.json`, `scripts/quality-check.sh`)
-- Never commit secrets to the repository.
+- Run ./scripts/quality-check.sh before opening a PR (never commit secrets).
 
 ## Out of scope (Féléves korlátok)
 A projekt keretében ebben a félévben nem vállaljuk:
