@@ -6,7 +6,7 @@ TaskFlow is the reference project of the Software Systems Development Technologi
 A small team task and issue management application used to demonstrate modern software engineering practices.
 
 ## Current status
-Week 4 – data model, REST API contract, and UI wireframes completed.
+Week 5 – vertical slice implementation (`#4 Create task`), code quality baseline, and PR workflow.
 
 ## Project board
 - [TaskFlow GitHub Project](https://github.com/users/Beci87/projects/1)
@@ -19,8 +19,8 @@ Week 4 – data model, REST API contract, and UI wireframes completed.
 - [REST API Contract (OpenAPI)](docs/api/openapi.yaml)
 - [UI User Flow & Wireframes](docs/ui/wireframes.md)
 
-## Development
-The implementation stack will be finalized later. Never commit secrets or .env files to the repository.
+- Run `./scripts/quality-check.sh` before opening a PR.
+- Never commit secrets or `.env` files to the repository.
 
 ## Out of scope (Féléves korlátok)
 A projekt keretében ebben a félévben nem vállaljuk:
