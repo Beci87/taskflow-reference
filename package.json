@@ -1,0 +1,10 @@
+{
+  "name": "taskflow-reference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/quality-check.js",
+    "test": "node --test"
+  }
+}
