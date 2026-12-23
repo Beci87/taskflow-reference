@@ -14,6 +14,17 @@ export class ValidationError extends Error {
   }
 }
 
+export class ForbiddenError extends Error {
+  constructor(detail = 'Nincs jogosultsága feladatot létrehozni ebben a projektben.') {
+    super(detail);
+    this.name = 'ForbiddenError';
+    this.status = 403;
+    this.type = 'https://taskflow.local';
+    this.title = 'Forbidden';
+    this.detail = detail;
+  }
+}
+
 export function createTaskEntity({ projectId, title, description = null, priority = 'MEDIUM', assigneeUserId = null }) {
   if (!projectId || typeof projectId !== 'string') {
     throw new ValidationError('A projectId megadása kötelező.', {
@@ -26,6 +37,12 @@ export function createTaskEntity({ projectId, title, description = null, priorit
   if (normalizedTitle.length < 3 || normalizedTitle.length > 120) {
     throw new ValidationError('A feladat címének 3 és 120 karakter között kell lennie.', {
       title: ['A cím hossza legalább 3, legfeljebb 120 karakter lehet.'],
+    });
+  }
+
+  if (description !== null && description !== undefined && typeof description === 'string' && description.length > 2000) {
+    throw new ValidationError('A feladat leírása legfeljebb 2000 karakter lehet.', {
+      description: ['A leírás hossza nem haladhatja meg a 2000 karaktert.'],
     });
   }
 
