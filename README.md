@@ -20,7 +20,7 @@ Week 4 – data model, REST API contract, and UI wireframes completed.
 - [UI User Flow & Wireframes](docs/ui/wireframes.md)
 
 ## Development
-The implementation stack will be finalized later. Never commit secrets to the repository.
+The implementation stack will be finalized later. Never commit secrets or .env files to the repository.
 
 ## Out of scope (Féléves korlátok)
 A projekt keretében ebben a félévben nem vállaljuk:
