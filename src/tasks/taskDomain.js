@@ -70,3 +70,31 @@ export function createTaskEntity({ projectId, title, description = null, priorit
     createdAt: new Date().toISOString(),
   };
 }
+
+export class BusinessRuleError extends Error {
+  constructor(detail) {
+    super(detail);
+    this.name = 'BusinessRuleError';
+    this.status = 409;
+    this.type = 'https://taskflow.local';
+    this.title = 'Business Rule Violation';
+    this.detail = detail;
+  }
+}
+
+export function changeTaskStatus(task, nextStatus) {
+  if (!ALLOWED_STATUSES.includes(nextStatus)) {
+    throw new ValidationError('Érvénytelen feladat státusz.', {
+      status: [`Engedélyezett státuszok: ${ALLOWED_STATUSES.join(', ')}`],
+    });
+  }
+
+  if (nextStatus === 'DONE' && !task.assigneeUserId) {
+    throw new BusinessRuleError('Felelős nélküli feladat nem helyezhető DONE státuszba (BR-01).');
+  }
+
+  return {
+    ...task,
+    status: nextStatus,
+  };
+}
