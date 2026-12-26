@@ -1,9 +1,19 @@
 import http from 'node:http';
+import { readFileSync, existsSync } from 'node:fs';
 import { InMemoryTaskService } from './tasks/taskService.js';
 import { handlePostProjectTask } from './tasks/taskApiHandler.js';
 
+function loadSecretFromFile(filePath, fallback = '') {
+  if (filePath && existsSync(filePath)) {
+    return readFileSync(filePath, 'utf-8').trim();
+  }
+  return fallback;
+}
+
 const PORT = Number(process.env.PORT) || 3000;
 const APP_ENV = process.env.APP_ENV || 'development';
+const DB_PASSWORD_FILE = process.env.DB_PASSWORD_FILE || '/run/secrets/db_password';
+const dbPassword = loadSecretFromFile(DB_PASSWORD_FILE, process.env.DB_PASSWORD || '');
 
 const defaultProjectId = '3fa85f64-5717-4562-b3fc-2c963f66afa6';
 const defaultUserId = '11111111-1111-1111-1111-111111111111';
@@ -22,6 +32,7 @@ const server = http.createServer((req, res) => {
         status: 'ok',
         service: 'taskflow-api',
         env: APP_ENV,
+        secretConfigured: Boolean(dbPassword),
         timestamp: new Date().toISOString(),
       })
     );
@@ -84,6 +95,6 @@ const server = http.createServer((req, res) => {
   );
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, '0.0.0', () => {
   console.log(`TaskFlow API fut a ${PORT} porton (env: ${APP_ENV})`);
 });
