@@ -6,7 +6,7 @@ TaskFlow is the reference project of the Software Systems Development Technologi
 A small team task and issue management application used to demonstrate modern software engineering practices.
 
 ## Current status
-Week 5 – vertical slice implementation (`#4 Create task`), code quality baseline, and PR workflow.
+Week 6 – Multi-stage Dockerfile, Docker Compose stack (`api` + `db`), healthchecks, and secrets hygiene completed.
 
 ## Project board
 - [TaskFlow GitHub Project](https://github.com/users/Beci87/projects/1)
@@ -18,7 +18,25 @@ Week 5 – vertical slice implementation (`#4 Create task`), code quality baseli
 - [Design & Data Model (Week 4)](docs/design/traceability.md)
 - [REST API Contract (OpenAPI)](docs/api/openapi.yaml)
 - [UI User Flow & Wireframes](docs/ui/wireframes.md)
+- [Configuration & Secrets Guide (Week 6)](docs/configuration.md)
 
+## Quick Start (Docker Compose – Clean-Room Steps)
+1. **Környezeti fájlok és helyi secret előkészítése:**
+   ```bash
+   cp .env.example .env
+   echo "dev_local_pw_2026" > secrets/db_password.txt
+   ```
+2. **Compose konfiguráció ellenőrzése és indítás:**
+   ```bash
+   docker compose config
+   docker compose up --build -d
+   ```
+3. **Smoke check és leállítás:**
+   - Health check: `curl http://localhost:3000/health`
+   - Leállítás (adatok megtartásával): `docker compose down`
+
+## Development & Quality Checks
+- **Code quality & lint check:** `./scripts/quality-check.sh` (konfiguráció: `.editorconfig`, `package.json`, `scripts/quality-check.sh`)
 - Run `./scripts/quality-check.sh` before opening a PR.
 - Never commit secrets or `.env` files to the repository.
 
