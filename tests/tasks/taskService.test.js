@@ -1,0 +1,84 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { TaskService } from '../../src/tasks/taskService.js';
+import { ForbiddenError } from '../../src/tasks/taskDomain.js';
+
+/**
+ * Test Double szerepek indoklása (3. lépés):
+ * - FakeTaskRepository (Fake): Valódi PostgreSQL adatbázis helyett memóriabeli tárolót ad,
+ *   így az üzleti viselkedés (mentés és visszakeresés) hálózat és konténer nélkül ellenőrizhető.
+ * - StubMembershipRepository (Stub): Előre rögzített tagsági válaszokat ad vissza
+ *   (konfigurálható engedélyező/tiltó esetekhez) anélkül, hogy törékeny hívásszámláló mockot használnánk.
+ */
+class FakeTaskRepository {
+  constructor() {
+    this.savedTasks = [];
+  }
+
+  save(task) {
+    this.savedTasks.push(task);
+  }
+
+  findByProjectId(projectId) {
+    return this.savedTasks.filter((t) => t.projectId === projectId);
+  }
+}
+
+class StubMembershipRepository {
+  constructor(allowedPairs = []) {
+    this.allowedPairs = allowedPairs;
+  }
+
+  isProjectMember(projectId, userId) {
+    return this.allowedPairs.some((p) => p.projectId === projectId && p.userId === userId);
+  }
+}
+
+test('sikeres feladatlétrehozásnál elmenti a normalizált feladatot a repository-ba (Fake + Stub)', () => {
+  // Arrange
+  const projectId = 'proj-100';
+  const memberId = 'user-100';
+  const fakeRepo = new FakeTaskRepository();
+  const stubMembership = new StubMembershipRepository([{ projectId, userId: memberId }]);
+  const service = new TaskService({
+    taskRepository: fakeRepo,
+    membershipRepository: stubMembership,
+  });
+
+  // Act
+  const created = service.createProjectTask({
+    actorUserId: memberId,
+    projectId,
+    payload: { title: '  DI és test double gyakorlat  ', priority: 'HIGH' },
+  });
+
+  // Assert – üzleti eredmény és a függőség felé küldött lényegi adatok ellenőrzése
+  assert.equal(fakeRepo.savedTasks.length, 1);
+  assert.equal(fakeRepo.savedTasks[0].id, created.id);
+  assert.equal(fakeRepo.savedTasks[0].title, 'DI és test double gyakorlat');
+  assert.equal(fakeRepo.savedTasks[0].status, 'BACKLOG');
+  assert.equal(fakeRepo.savedTasks[0].priority, 'HIGH');
+  assert.equal(service.listProjectTasks(projectId).length, 1);
+});
+
+test('nem projekt tag esetén ForbiddenError-t dob és nem hívja a repository mentést', () => {
+  // Arrange
+  const fakeRepo = new FakeTaskRepository();
+  const stubMembership = new StubMembershipRepository([]);
+  const service = new TaskService({
+    taskRepository: fakeRepo,
+    membershipRepository: stubMembership,
+  });
+
+  // Act & Assert
+  assert.throws(
+    () =>
+      service.createProjectTask({
+        actorUserId: 'outsider-1',
+        projectId: 'proj-100',
+        payload: { title: 'Jogosulatlan feladat' },
+      }),
+    ForbiddenError
+  );
+  assert.equal(fakeRepo.savedTasks.length, 0);
+});
