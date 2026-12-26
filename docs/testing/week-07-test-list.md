@@ -14,3 +14,12 @@
 | **TC-03** | **Invalid (Üzleti szabály / hibás bemenet)** | Felelős nélküli feladat `DONE` státuszba állítását a domain szabály elutasítja (`BusinessRuleError`), illetve nem létező státusz (`ARCHIVED`) esetén hibát dob. | **Unit** | A `BR-01` invariáns és az enum-validáció gyors, determinisztikus ellenőrzése. | Implementálva (`taskStatus.test.js`) |
 | **TC-04** | **Integration (API + jogosultság)** | `PATCH /tasks/{taskId}` végpont hívása nem-tag felhasználóval (`403 Forbidden`) vagy üzleti szabályszegéskor (`409 Conflict` RFC 9457 `ProblemDetails`). | **Integration** | A HTTP réteg, a jogosultság-ellenőrzés (`Membership`) és a domain együttműködését vizsgálja. | Tervezett |
 | **TC-05** | **Exceptional (Kivételes / környezeti eset)** | Párhuzamos státuszmódosítás vagy adatbázis-kapcsolat megszakadása mentés közben (`500 Internal Server Error` strukturált hibaválasszal és UI adatmegőrzéssel). | **Integration / E2E** | Infrastruktúra-hibakezelést és a teljes `UI -> API -> DB` folyamatot ellenőrzi. | Tervezett |
+
+---
+
+## 2. TDD Mini-Feature Test List – Felelős módosítása / eltávolítása (`assignTaskUser`, `FR-05`, `BR-01`)
+
+1. **TDD-01 (Happy path):** Aktív projekt tag kijelölhető felelősként egy feladathoz (`assigneeUserId` frissül).
+2. **TDD-02 (Edge case – felelős eltávolítása):** Egy `IN_PROGRESS` státuszú feladat felelőse eltávolítható (`assigneeUserId: null`), és a feladat visszakerül felelős nélküli állapotba (4. heti `REVIEW-02` döntés alapján).
+3. **TDD-03 (Invalid – üzleti szabály `BR-01`):** Már `DONE` státuszban lévő feladat felelőse **nem** távolítható el (`null`-ra állítás tiltott, mert `DONE` feladatnak kötelező felelőssel rendelkeznie).
+4. **TDD-04 (Invalid – jogosultság / tagság):** Olyan felhasználó, aki nem aktív tagja a feladat projektjének, nem jelölhető ki felelősként (`ForbiddenError`).

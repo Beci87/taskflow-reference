@@ -98,3 +98,14 @@ export function changeTaskStatus(task, nextStatus) {
     status: nextStatus,
   };
 }
+
+export function assignTaskUser(task, assigneeUserId) {
+  if (!assigneeUserId && task.status === 'DONE') {
+    throw new BusinessRuleError('DONE státuszú feladatról nem távolítható el a felelős (BR-01).');
+  }
+
+  return {
+    ...task,
+    assigneeUserId: assigneeUserId ?? null,
+  };
+}
