@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 export const ALLOWED_PRIORITIES = ['LOW', 'MEDIUM', 'HIGH'];
+export const ALLOWED_STATUSES = ['BACKLOG', 'IN_PROGRESS', 'REVIEW', 'DONE'];
 
 export class ValidationError extends Error {
   constructor(detail, fieldErrors = {}) {
@@ -25,6 +26,18 @@ export class ForbiddenError extends Error {
   }
 }
 
+export function normalizeAndValidateTitle(rawTitle) {
+  const normalizedTitle = typeof rawTitle === 'string' ? rawTitle.trim() : '';
+
+  if (normalizedTitle.length < 3 || normalizedTitle.length > 120) {
+    throw new ValidationError('A feladat címének 3 és 120 karakter között kell lennie.', {
+      title: ['A cím hossza legalább 3, legfeljebb 120 karakter lehet.'],
+    });
+  }
+
+  return normalizedTitle;
+}
+
 export function createTaskEntity({ projectId, title, description = null, priority = 'MEDIUM', assigneeUserId = null }) {
   if (!projectId || typeof projectId !== 'string') {
     throw new ValidationError('A projectId megadása kötelező.', {
@@ -32,13 +45,7 @@ export function createTaskEntity({ projectId, title, description = null, priorit
     });
   }
 
-  const normalizedTitle = typeof title === 'string' ? title.trim() : '';
-
-  if (normalizedTitle.length < 3 || normalizedTitle.length > 120) {
-    throw new ValidationError('A feladat címének 3 és 120 karakter között kell lennie.', {
-      title: ['A cím hossza legalább 3, legfeljebb 120 karakter lehet.'],
-    });
-  }
+  const normalizedTitle = normalizeAndValidateTitle(title);
 
   if (description !== null && description !== undefined && typeof description === 'string' && description.length > 2000) {
     throw new ValidationError('A feladat leírása legfeljebb 2000 karakter lehet.', {
