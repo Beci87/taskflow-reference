@@ -82,3 +82,36 @@ test('nem projekt tag esetén ForbiddenError-t dob és nem hívja a repository m
   );
   assert.equal(fakeRepo.savedTasks.length, 0);
 });
+
+test('üres vagy túl rövid címnél ValidationError-t dob és nem hívja a repository save metódusát', () => {
+  // Arrange
+  const projectId = 'proj-100';
+  const memberId = 'user-100';
+  let saveCallCount = 0;
+
+  const spyTaskRepo = {
+    save() {
+      saveCallCount += 1;
+    },
+    findByProjectId() {
+      return [];
+    },
+  };
+  const stubMembership = new StubMembershipRepository([{ projectId, userId: memberId }]);
+  const service = new TaskService({
+    taskRepository: spyTaskRepo,
+    membershipRepository: stubMembership,
+  });
+
+  // Act & Assert
+  assert.throws(
+    () =>
+      service.createProjectTask({
+        actorUserId: memberId,
+        projectId,
+        payload: { title: '   ' },
+      }),
+    (err) => err.name === 'ValidationError' && err.status === 400
+  );
+  assert.equal(saveCallCount, 0, 'Hibás bemenetnél tilos a repository.save meghívása!');
+});
