@@ -6,7 +6,7 @@ TaskFlow is the reference project of the Software Systems Development Technologi
 A small team task and issue management application used to demonstrate modern software engineering practices.
 
 ## Current status
-Week 6 – Multi-stage Dockerfile, Docker Compose stack (`api` + `db`), healthchecks, and secrets hygiene completed.
+Week 7 – Automated unit & API contract testing baseline, business rule tests, and defect-driven regression tests.
 
 ## Project board
 - [TaskFlow GitHub Project](https://github.com/users/Beci87/projects/1)
@@ -35,9 +35,13 @@ Week 6 – Multi-stage Dockerfile, Docker Compose stack (`api` + `db`), healthch
    - Health check: `curl http://localhost:3000/health`
    - Leállítás (adatok megtartásával): `docker compose down`
 
-## Development & Quality Checks
-- **Code quality & lint check:** `./scripts/quality-check.sh` (konfiguráció: `.editorconfig`, `package.json`, `scripts/quality-check.sh`)
-- Run `./scripts/quality-check.sh` before opening a PR.
+## Development, Testing & Quality Checks
+- **Elvárt futtatókörnyezet:** Node.js `>=20.0.0` (LTS, pl. `node:24-alpine` a Dockerfile-ban) vagy Git Bash / POSIX shell.
+- **Unit tesztek futtatása (CI-kompatibilis, non-watch mód):**
+  - Node.js környezetben: `npm test` vagy `npm run test:run`
+  - Wrapper szkripttel: `./scripts/run-tests.sh`
+- **Code quality & lint check:** `./scripts/quality-check.sh`
+- Run `./scripts/quality-check.sh` and tests before opening a PR.
 - Never commit secrets or `.env` files to the repository.
 
 ## Out of scope (Féléves korlátok)
