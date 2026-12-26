@@ -6,7 +6,8 @@
   "scripts": {
     "check": "node scripts/quality-check.js",
     "test": "node --test tests/**/*.test.js",
-    "test:run": "node --test --test-reporter=spec tests/**/*.test.js"
+    "test:run": "node --test --test-reporter=spec tests/**/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.js"
   },
   "engines": {
     "node": ">=20.0.0"

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeAndValidateTitle, ValidationError } from '../../src/tasks/taskDomain.js';
 
-// Segédfüggvény az ismétlődő Arrange elkerülésére (5. lépés)
 function buildRepeatedTitle(length) {
   return 'A'.repeat(length);
 }
@@ -32,14 +31,20 @@ test('elfogadja a pontosan 3 és pontosan 120 karakteres címeket (edge cases)',
   assert.equal(maxResult.length, 120);
 });
 
-test('elutasítja a túl rövid, túl hosszú vagy csak szóközökből álló címet (invalid input)', () => {
+test('elutasítja a túl rövid, túl hosszú vagy csak szóközökből álló címet részletes ValidationError-ral', () => {
   // Arrange
   const tooShort = '  ab  ';
   const whitespaceOnly = '     ';
   const tooLong = buildRepeatedTitle(121);
 
-  // Act & Assert
-  assert.throws(() => normalizeAndValidateTitle(tooShort), ValidationError);
-  assert.throws(() => normalizeAndValidateTitle(whitespaceOnly), ValidationError);
-  assert.throws(() => normalizeAndValidateTitle(tooLong), ValidationError);
+  // Act & Assert – nemcsak a kivételtípust, hanem a mezőszintű hibát és 400-as státuszt is ellenőrizzük
+  const assertTitleValidation = (err) =>
+    err instanceof ValidationError &&
+    err.status === 400 &&
+    Array.isArray(err.errors?.title) &&
+    err.errors.title.length > 0;
+
+  assert.throws(() => normalizeAndValidateTitle(tooShort), assertTitleValidation);
+  assert.throws(() => normalizeAndValidateTitle(whitespaceOnly), assertTitleValidation);
+  assert.throws(() => normalizeAndValidateTitle(tooLong), assertTitleValidation);
 });

@@ -115,3 +115,69 @@ test('üres vagy túl rövid címnél ValidationError-t dob és nem hívja a rep
   );
   assert.equal(saveCallCount, 0, 'Hibás bemenetnél tilos a repository.save meghívása!');
 });
+
+test('elutasítja a feladatlétrehozást, ha a kijelölt felelős (assigneeUserId) nem projekt tag', () => {
+  // Arrange
+  const projectId = 'proj-100';
+  const creatorId = 'user-100';
+  const nonMemberAssigneeId = 'outsider-999';
+  const fakeRepo = new FakeTaskRepository();
+  const stubMembership = new StubMembershipRepository([{ projectId, userId: creatorId }]);
+  const service = new TaskService({
+    taskRepository: fakeRepo,
+    membershipRepository: stubMembership,
+  });
+
+  // Act & Assert
+  assert.throws(
+    () =>
+      service.createProjectTask({
+        actorUserId: creatorId,
+        projectId,
+        payload: { title: 'Érvényes cím', assigneeUserId: nonMemberAssigneeId },
+      }),
+    ForbiddenError
+  );
+  assert.equal(fakeRepo.savedTasks.length, 0);
+
+cat << 'EOF' > package.json
+{
+  "name": "taskflow-reference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/quality-check.js",
+    "test": "node --test tests/**/*.test.js",
+    "test:run": "node --test --test-reporter=spec tests/**/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
+
+test('elutasítja a feladatlétrehozást, ha a kijelölt felelős (assigneeUserId) nem projekt tag', () => {
+  // Arrange
+  const projectId = 'proj-100';
+  const creatorId = 'user-100';
+  const nonMemberAssigneeId = 'outsider-999';
+  const fakeRepo = new FakeTaskRepository();
+  const stubMembership = new StubMembershipRepository([{ projectId, userId: creatorId }]);
+  const service = new TaskService({
+    taskRepository: fakeRepo,
+    membershipRepository: stubMembership,
+  });
+
+  // Act & Assert
+  assert.throws(
+    () =>
+      service.createProjectTask({
+        actorUserId: creatorId,
+        projectId,
+        payload: { title: 'Érvényes cím', assigneeUserId: nonMemberAssigneeId },
+      }),
+    ForbiddenError
+  );
+  assert.equal(fakeRepo.savedTasks.length, 0);
+});

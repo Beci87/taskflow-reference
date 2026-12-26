@@ -23,3 +23,12 @@
 2. **TDD-02 (Edge case – felelős eltávolítása):** Egy `IN_PROGRESS` státuszú feladat felelőse eltávolítható (`assigneeUserId: null`), és a feladat visszakerül felelős nélküli állapotba (4. heti `REVIEW-02` döntés alapján).
 3. **TDD-03 (Invalid – üzleti szabály `BR-01`):** Már `DONE` státuszban lévő feladat felelőse **nem** távolítható el (`null`-ra állítás tiltott, mert `DONE` feladatnak kötelező felelőssel rendelkeznie).
 4. **TDD-04 (Invalid – jogosultság / tagság):** Olyan felhasználó, aki nem aktív tagja a feladat projektjének, nem jelölhető ki felelősként (`ForbiddenError`).
+
+---
+
+## 3. Coverage és Tesztminőség Review (7. feladat)
+
+- **Coverage parancs:** `npm run test:coverage` (`node --test --experimental-test-coverage`, mesterséges 100%-os küszöb nélkül).
+- **Azonosított nem lefedett, üzletileg fontos ág:** A `TaskService.createProjectTask` metódusban az az eset, amikor a feladat létrehozója projekt tag, de a megadott `assigneeUserId` nem tagja a projektnek (`ForbiddenError`). -> **Döntés:** Teszt írása kötelező (biztonsági/BOLA invariáns); pótolva a `tests/tasks/taskService.test.js` fájlban.
+- **Azonosított gyenge assertion:** A `tests/tasks/taskDomain.test.js` érvénytelen cím tesztje korábban csak a kivétel típusát (`ValidationError`) nézte, a HTTP státuszkódot (`400`) és a mezőszintű `errors.title` tömböt nem. -> **Döntés:** Megerősítve explicit mezőszintű assertionnel.
+- **Mit tanultunk / mit nem bizonyít a coverage százalék?** A kódlefedettség megmutatja, mely kódsorok vagy elágazások *nem futottak le* egyáltalán (pl. a nem-tag `assigneeUserId` ága), de **nem bizonyítja**, hogy az assertionök erősek, hogy minden üzleti határesetet lefedtünk, vagy hogy a rendszer integrációban is hibátlanul működik.
