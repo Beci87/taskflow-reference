@@ -1,19 +1,33 @@
-# 1. Alap image: Node 24 LTS Alpine (kis méretű, biztonságos futtatókörnyezet)
-FROM node:24-alpine
+# ==========================================
+# 1. STAGE: Builder (függőségek és ellenőrzés)
+# ==========================================
+FROM node:24-alpine AS builder
 
-# 2. Munkakönyvtár beállítása a konténeren belül
 WORKDIR /app
 
-# 3. Dependency manifest másolása a forráskód ELÉ (Docker layer cache optimalizálás)
+# Dependency manifest másolása a cache kihasználásához
 COPY package*.json ./
 RUN npm ci --omit=dev 2>/dev/null || npm install --omit=dev --ignore-scripts
 
-# 4. Alkalmazás forráskódjának bemásolása (.dockerignore kizárja a titkokat és felesleges fájlokat)
+# Forráskód és tesztek másolása, majd build-time ellenőrzés
 COPY src/ ./src/
+COPY tests/ ./tests/
+RUN node --check src/server.js && node tests/tasks/createTask.test.js
 
-# 5. Alapértelmezett runtime port dokumentálása és nem-root felhasználó (node) használata
-EXPOSE 3000
+# ==========================================
+# 2. STAGE: Runtime (minimális, non-root image)
+# ==========================================
+FROM node:24-alpine AS runtime
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+# Csak a futtatáshoz szükséges artifactok átvétele a builder stage-ből
+COPY --from=builder --chown=node:node /app/package.json ./package.json
+COPY --from=builder --chown=node:node /app/src ./src
+
+# Biztonsági alapelv: nem-root felhasználó (official node user)
 USER node
 
-# 6. Konténer indítási parancs
+EXPOSE 3000
 CMD ["node", "src/server.js"]
