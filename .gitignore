@@ -1,10 +1,18 @@
-# Local secrets
+# Környezeti változók és titkok
 .env
 .env.*
 !.env.example
+secrets/*
+!secrets/.gitkeep
 
-# IDE / OS noise
-.idea/
-.vscode/
+# Függőségek, build és teszt kimenetek
+node_modules/
+dist/
+coverage/
+*.log
+
+# OS és IDE fájlok
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/

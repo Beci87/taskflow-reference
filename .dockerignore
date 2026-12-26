@@ -1,0 +1,18 @@
+# Verziókezelés és dokumentáció (nem kell a futáshoz)
+.git
+.gitignore
+.github
+docs
+README.md
+
+# Függőségek és build/teszt kimenetek
+node_modules
+npm-debug.log*
+dist
+coverage
+*.log
+
+# Titkok és környezeti fájlok (Szigorúan tilos az image-be másolni!)
+.env
+.env.*
+secrets/
